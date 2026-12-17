@@ -55,7 +55,7 @@ def modele_sor(metin):
             "keep_alive": "15m",
             "options": {"temperature": 0},
         },
-        timeout=300,
+        timeout=600,
     )
     r.raise_for_status()
     return r.json()["response"].strip()
