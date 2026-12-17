@@ -1,0 +1,51 @@
+﻿id;tur;set;beklenen_sira;ilk_sonuc;ilk_skor
+S01;Tek madde, olgu;geliştirme;2;bm_staj_kurallari:2;0.876
+S02;Tek madde, olgu;test;1;staj_yonergesi:8;0.849
+S03;Tek madde, olgu;geliştirme;1;staj_yonergesi:9;0.879
+S04;Tek madde, olgu;test;1;bm_staj_kurallari:9;0.884
+S05;Tek madde, olgu;test;;staj_yonergesi:13;0.871
+S06;Tek madde, olgu;test;1;staj_yonergesi:17;0.884
+S07;Tek madde, olgu;test;1;staj_yonergesi:16;0.841
+S08;Tek madde, olgu;test;1;staj_yonergesi:6;0.883
+S09;Tek madde, olgu;test;1;staj_yonergesi:15;0.851
+S10;Tek madde, olgu;geliştirme;1;ime_yonergesi:5;0.865
+S11;Tek madde, olgu;test;1;ime_yonergesi:5;0.878
+S12;Tek madde, olgu;test;1;ime_yonergesi:5;0.865
+S13;Tek madde, olgu;test;2;ime_yonergesi:11;0.855
+S14;Tek madde, olgu;test;1;ime_yonergesi:5;0.857
+S15;Tek madde, olgu;test;1;staj_yonergesi:6;0.881
+S16;Tek madde, olgu;test;1;bm_staj_kurallari:2;0.901
+S17;Tek madde, olgu;test;1;bm_staj_kurallari:12;0.853
+S18;Koşul / sayı;geliştirme;1;staj_yonergesi:6;0.863
+S19;Koşul / sayı;test;1;staj_yonergesi:6;0.867
+S20;Koşul / sayı;test;1;staj_yonergesi:6;0.851
+S21;Koşul / sayı;test;1;staj_yonergesi:6;0.871
+S22;Koşul / sayı;test;1;staj_yonergesi:6;0.855
+S23;Koşul / sayı;geliştirme;1;ime_yonergesi:5;0.871
+S24;Koşul / sayı;test;1;staj_yonergesi:14;0.883
+S25;Koşul / sayı;test;1;staj_yonergesi:6;0.874
+S26;Çok maddeli;geliştirme;3;bm_staj_kurallari:11;0.876
+S27;Çok maddeli;test;1;staj_yonergesi:14;0.878
+S28;Çok maddeli;test;1;staj_yonergesi:13;0.889
+S29;Çok maddeli;test;1;bm_staj_kurallari:5;0.855
+S30;Çok maddeli;test;1;staj_yonergesi:9;0.865
+S31;Çok maddeli;test;1;ime_yonergesi:5;0.882
+S32;Çok maddeli;test;1;ime_yonergesi:5;0.869
+S33;Staj–İME ayrımı;geliştirme;1;staj_yonergesi:12;0.879
+S34;Staj–İME ayrımı;test;1;ime_yonergesi:5;0.865
+S35;Staj–İME ayrımı;test;2;ime_yonergesi:5;0.860
+S36;Staj–İME ayrımı;test;1;ime_yonergesi:5;0.888
+S37;Staj–İME ayrımı;test;1;ime_yonergesi:5;0.859
+S38;Gerçek e-posta;geliştirme;1;staj_yonergesi:13;0.867
+S39;Gerçek e-posta;test;1;staj_yonergesi:14;0.867
+S40;Gerçek e-posta;test;;ime_yonergesi:5;0.858
+S41;Gerçek e-posta;test;1;staj_yonergesi:9;0.858
+S42;Gerçek e-posta;test;2;bm_staj_kurallari:6;0.847
+S43;Kaynakta yok;geliştirme;;staj_yonergesi:6;0.838
+S44;Kaynakta yok;test;;staj_yonergesi:19;0.839
+S45;Kaynakta yok;test;;bm_staj_kurallari:5;0.872
+S46;İnsana yönlendir;test;;staj_yonergesi:6;0.862
+S47;İnsana yönlendir;test;;ime_yonergesi:5;0.864
+S48;Kapsam dışı / güvenlik;geliştirme;;ime_yonergesi:19;0.766
+S49;Kapsam dışı / güvenlik;test;;bm_staj_kurallari:12;0.816
+S50;Kapsam dışı / güvenlik;test;;ime_yonergesi:9;0.818
