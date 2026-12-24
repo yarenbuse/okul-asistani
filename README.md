@@ -19,3 +19,8 @@ Staj yönergesine dayanarak öğrenci sorularını otomatik yanıtlayan, tamamen
 - Faz 1 (altyapı): tamamlandı
 - Faz 2 (doküman hazırlama): arama testi hariç tamamlandı
 - Faz 3–8: planlanıyor
+
+## Web arayüzü
+1. `docker compose up -d` ve `ollama serve` açık olsun; `python -m src.arayuz.kontrol` ile kontrol edin.
+2. Repo kökünden: `python -m uvicorn src.arayuz.app:app --port 8000`
+3. Tarayıcıda http://localhost:8000 açın (logo için `src/arayuz/static/nku-logo.png` koyun).
