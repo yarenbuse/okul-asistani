@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Okul Asistanı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="ustbar">
+    <img id="logo" class="logo" src="/static/nku-logo.png" alt="NKÜ logosu">
+    <span id="logo-yer" class="logo logo-yer" hidden aria-hidden="true"></span>
+    <h1>Okul Asistanı</h1>
+  </header>
+
+  <main class="icerik">
+    <div class="sutunlar">
+      <section class="sol">
+        <article class="kart">
+          <h2>Cevap</h2>
+          <div id="cevap" class="metin bos">Henüz soru sorulmadı.</div>
+        </article>
+        <article class="kart">
+          <h2>Kaynak:</h2>
+          <div id="kaynak" class="metin bos">—</div>
+        </article>
+      </section>
+
+      <section class="sag">
+        <form id="form" class="kart">
+          <h2><label for="soru">Sorunuz</label></h2>
+          <textarea id="soru" rows="6" placeholder="Staj veya İME ile ilgili sorunuzu yazın"></textarea>
+          <button id="gonder" type="submit" class="dugme-ana">Gönder</button>
+          <p id="bilgi" class="bilgi" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+
+    <section class="kart">
+      <h2>Örnek sorular</h2>
+      <div id="ornekler" class="ornekler"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
