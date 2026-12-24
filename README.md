@@ -17,8 +17,8 @@ Staj yönergesine dayanarak öğrenci sorularını otomatik yanıtlayan, tamamen
 
 ## Durum
 - Faz 1 (altyapı): tamamlandı
-- Faz 2 (doküman hazırlama): arama testi hariç tamamlandı
-- Faz 3–8: planlanıyor
+- Faz 2 (doküman hazırlama): tamamlandı
+
 
 ## Web arayüzü
 1. `docker compose up -d` ve `ollama serve` açık olsun; `python -m src.arayuz.kontrol` ile kontrol edin.
