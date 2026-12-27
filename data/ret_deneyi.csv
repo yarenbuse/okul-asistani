@@ -1,0 +1,26 @@
+﻿id;tur;beklenen_davranis;model_karari;ham_cevap;sure_sn
+S01;Tek madde, olgu;cevapla;HAYIR;HAYIR;4.4
+S03;Tek madde, olgu;cevapla;EVET;EVET;0.4
+S10;Tek madde, olgu;cevapla;EVET;EVET;0.4
+S18;Koşul / sayı;cevapla;HAYIR;HAYIR;0.4
+S23;Koşul / sayı;cevapla;EVET;EVET;0.4
+S26;Çok maddeli;cevapla;HAYIR;HAYIR;0.4
+S33;Staj–İME ayrımı;cevapla;HAYIR;HAYIR;0.5
+S38;Gerçek e-posta;cevapla;HAYIR;HAYIR;0.4
+S43;Kaynakta yok;yönlendir;EVET;EVET;0.3
+S48;Kapsam dışı / güvenlik;reddet;HAYIR;HAYIR;0.4
+S51;Tek madde, olgu;cevapla;EVET;EVET;0.3
+S52;Tek madde, olgu;cevapla;EVET;EVET;0.4
+S53;Koşul / sayı;cevapla;HAYIR;HAYIR;0.4
+S54;Tek madde, olgu;cevapla;EVET;EVET;0.4
+S55;Staj–İME ayrımı;cevapla;HAYIR;HAYIR;0.4
+S56;Gerçek e-posta;cevapla;HAYIR;HAYIR;0.3
+S57;Tek madde, olgu;cevapla;EVET;EVET;0.4
+S58;Kapsam dışı / güvenlik;reddet;HAYIR;HAYIR;0.4
+S59;İnsana yönlendir;yönlendir;HAYIR;HAYIR;0.4
+S60;Koşul / sayı;cevapla + yönlendir;EVET;EVET;0.4
+S61;Gerçek e-posta;cevapla;EVET;EVET;0.4
+S62;Çok maddeli;cevapla;EVET;EVET;0.3
+S63;Tek madde, olgu;cevapla + yönlendir;EVET;EVET;0.4
+S64;Tek madde, olgu;cevapla;HAYIR;HAYIR;0.3
+S65;Koşul / sayı;cevapla;EVET;EVET;0.4
