@@ -7,6 +7,7 @@ Cevap üretimi tamamen src/cevapla.py içindeki cevapla(soru, conn, model) ile y
 """
 import csv
 import logging
+import re
 import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -33,6 +34,8 @@ ORNEK_IDLER = ["S01", "S10", "S23", "S26", "S43", "S48"]
 HATA_METNI = "Şu an cevap üretilemedi, lütfen tekrar deneyin."
 YONLENDIRME_METNI = "Cevap bulunamadı. Lütfen bölüm staj komisyonuna veya ilgili birime sorun."
 KAYNAK_AYRACI = "\n\nKaynak:"  # src/cevapla.py mektup_yaz() çıktısındaki ayraç
+# Model bazen cevabın içine **KAYNAK:** / KAYNAK: yazar; cevap kartında yalnızca asıl metin kalır.
+KAYNAK_ETIKETI = re.compile(r"(?is)(?:\s+|^)(?:\*{1,2}\s*)?kaynak(?:\s*\*{1,2})?\s*:")
 
 log = logging.getLogger("uvicorn.error")
 durum = {"model": None, "conn": None}
@@ -43,6 +46,14 @@ def baglan():
     conn = psycopg.connect(DB, autocommit=True)
     register_vector(conn)
     return conn
+
+
+def cevap_kartina_ayikla(cevap):
+    """Cevap kartında kaynak etiketini ve sonrasını göstermez."""
+    m = KAYNAK_ETIKETI.search(cevap)
+    if not m:
+        return cevap
+    return cevap[: m.start()].rstrip()
 
 
 def ornekleri_oku():
@@ -104,17 +115,17 @@ def sor(girdi: Soru):  # def: FastAPI bunu iş parçacığı havuzunda çalışt
         log.exception("Cevap üretilemedi")
         return JSONResponse({"durum": "hata", "hata": HATA_METNI}, status_code=503)
 
-    # Metin değiştirilmez; yalnızca iki karta bölmek için ayraçtan ayrılır.
-    # cevap + "\n\n" + kaynak == metin (birebir).
+    # İki karta bölmek için mektup_yaz() ayracı kullanılır; ham metin "metin" alanında durur.
     i = metin.find(KAYNAK_AYRACI)
     cevap, kaynak = (metin[:i], metin[i + 2:]) if i >= 0 else (metin, "")
+    cevap_goster = cevap_kartina_ayikla(cevap)
 
     # Yönlendirme yalnızca: arama hiç parça getirmediyse ya da model cevap üretmediyse.
     # Model cevap yazıp KAYNAK satırını boş bıraktıysa (kayıtlı 40 cevabın 12'si) cevap
-    # ASLA değiştirilmez; boş "Kaynak:" satırı olduğu gibi gösterilir.
+    # yönlendirmeye çevrilmez; boş "Kaynak:" satırı olduğu gibi gösterilir.
     parca_yok = not satirlar
-    cevap_bos = cevap.strip() in ("", "Sayın öğrenci,")
+    cevap_bos = cevap_goster.strip() in ("", "Sayın öğrenci,")
     if parca_yok or cevap_bos:
         # Yönlendirmede madde gösterilmez (yanıltıcı olmasın); ham metin "metin" alanında durur.
         return {"durum": "yonlendirme", "cevap": YONLENDIRME_METNI, "kaynak": "", "metin": metin}
-    return {"durum": "cevap", "cevap": cevap, "kaynak": kaynak, "metin": metin}
+    return {"durum": "cevap", "cevap": cevap_goster, "kaynak": kaynak, "metin": metin}
