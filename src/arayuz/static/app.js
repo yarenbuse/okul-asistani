@@ -1,5 +1,6 @@
 const ZAMAN_ASIMI_MS = 600000; // 600 sn (src/cevapla.py modele_sor ile aynı)
 const HATA_METNI = "Şu an cevap üretilemedi, lütfen tekrar deneyin.";
+const KAYNAK_YOK_METNI = "Model kaynak belirtmedi";
 
 const form = document.getElementById("form");
 const soruKutusu = document.getElementById("soru");
@@ -34,6 +35,28 @@ function yaz(kutu, metin) {
   kutu.classList.toggle("bos", !metin);
 }
 
+// Yalnızca görünüm: **...** kalın gösterilir. HTML yorumlanmaz, metnin geri kalanı aynen kalır.
+function kalinYaz(kutu, metin) {
+  yaz(kutu, "");
+  kutu.classList.toggle("bos", !metin);
+  metin.split(/\*\*(.+?)\*\*/s).forEach((parca, i) => {
+    if (!parca) return;
+    if (i % 2 === 0) return kutu.append(parca);
+    const b = document.createElement("strong");
+    b.textContent = parca;
+    kutu.append(b);
+  });
+}
+
+// Kart başlığı zaten "Kaynak:" olduğu için baştaki etiket tekrar yazılmaz.
+// Model kaynak yazmadıysa bu açıkça belirtilir; kaynak uydurulmaz.
+function kaynakYaz(v) {
+  const kaynak = (v.kaynak || "").replace(/^Kaynak:\s*/, "").trim();
+  if (kaynak || v.durum !== "cevap") return kalinYaz(kaynakKutusu, kaynak);
+  yaz(kaynakKutusu, KAYNAK_YOK_METNI);
+  kaynakKutusu.classList.add("bos");
+}
+
 async function sor(soru) {
   soru = soru.trim();
   if (!soru || bekleniyor) return;
@@ -52,8 +75,8 @@ async function sor(soru) {
     const v = await r.json().catch(() => ({}));
     if (!r.ok || v.durum === "hata") throw new Error(v.hata || HATA_METNI);
     mesgulYap(false);
-    yaz(cevapKutusu, v.cevap);
-    yaz(kaynakKutusu, v.kaynak);
+    kalinYaz(cevapKutusu, v.cevap);
+    kaynakYaz(v);
   } catch (e) {
     mesgulYap(false);
     bilgi.classList.add("hata");
